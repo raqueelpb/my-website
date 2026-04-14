@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raquel · Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #07070f;
+    --s1: #0f0f1a;
+    --s2: #16162a;
+    --bdr: rgba(120,100,255,0.12);
+    --bdr2: rgba(120,100,255,0.25);
+    --acc: #7c6fff;
+    --acc3: #43e8a0;
+    --txt: #eeeeff;
+    --muted: #8080aa;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--txt);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    border-bottom: 1px solid var(--bdr);
+    background: rgba(7,7,15,0.95);
+    backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-family: var(--mono); font-size: 13px; color: var(--acc); letter-spacing: .06em; text-decoration: none; }
+  .logo span { color: var(--muted); }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 12px; font-family: var(--mono); letter-spacing: .05em; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--acc); }
+  .nav-badge {
+    background: rgba(124,111,255,0.12); border: 1px solid var(--bdr2);
+    color: var(--acc); font-family: var(--mono); font-size: 11px;
+    padding: 4px 12px; border-radius: 20px; letter-spacing: .05em;
+  }
+  .nav-badge::before { content: '⬤ '; font-size: 8px; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 40px 64px;
+    display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center;
+    border-bottom: 1px solid var(--bdr);
+    max-width: 1100px; margin: 0 auto;
+  }
+  .hero-tag {
+    font-family: var(--mono); font-size: 11px; color: var(--acc3);
+    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--acc3); }
+  .hero h1 {
+    font-family: var(--mono); font-size: clamp(30px, 5vw, 52px);
+    font-weight: 700; line-height: 1.1; margin-bottom: 6px;
+  }
+  .hero h1 .name { color: var(--acc); }
+  .hero h1 .role {
+    display: block; font-size: .52em; font-weight: 400;
+    color: var(--muted); margin-top: 10px;
+  }
+  .hero-desc {
+    color: var(--muted); font-size: 15px; max-width: 520px;
+    margin: 22px 0 34px; line-height: 1.8;
+  }
+  .hero-desc strong { color: var(--txt); font-weight: 500; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--acc); color: #fff;
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+    padding: 13px 26px; border-radius: 4px; text-decoration: none;
+    transition: opacity .2s, transform .15s;
+  }
+  .btn-primary:hover { opacity: .85; transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--muted);
+    font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
+    padding: 13px 26px; border-radius: 4px; text-decoration: none;
+    border: 1px solid var(--bdr2); transition: all .2s;
+  }
+  .btn-secondary:hover { color: var(--txt); border-color: var(--acc); }
+
+  .hero-avatar {
+    width: 168px; height: 168px;
+    background: var(--s2); border: 1px solid var(--bdr2);
+    border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--mono); position: relative; overflow: hidden; flex-shrink: 0;
+  }
+  .hero-avatar::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(124,111,255,0.18), transparent 65%);
+    pointer-events: none;
+  }
+  .avatar-initials { font-size: 56px; font-weight: 700; color: var(--acc); line-height: 1; }
+  .avatar-label { font-size: 10px; color: var(--muted); letter-spacing: .12em; margin-top: 10px; }
+
+  /* ── STATS ── */
+  .stats-bar {
+    display: flex;
+    border-bottom: 1px solid var(--bdr);
+    background: var(--s1);
+  }
+  .stat {
+    flex: 1; padding: 22px 32px;
+    border-right: 1px solid var(--bdr);
+    text-align: center;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--acc); }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: .06em; margin-top: 3px; }
+
+  /* ── SECTIONS ── */
+  .section { padding: 64px 40px; border-bottom: 1px solid var(--bdr); }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-family: var(--mono); font-size: 10px; color: var(--acc);
+    letter-spacing: .15em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .section-title { font-size: 22px; font-weight: 500; margin-bottom: 36px; color: var(--txt); }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px; background: var(--bdr);
+    border: 1px solid var(--bdr);
+  }
+  .service-card {
+    background: var(--bg); padding: 30px 26px;
+    transition: background .2s;
+  }
+  .service-card:hover { background: var(--s2); }
+  .svc-icon { font-size: 18px; margin-bottom: 16px; color: var(--acc3); font-family: var(--mono); }
+  .svc-title { font-family: var(--mono); font-size: 13px; color: var(--txt); margin-bottom: 10px; }
+  .svc-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .svc-price { margin-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--acc3); }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-pill {
+    background: var(--s2); border: 1px solid var(--bdr2);
+    padding: 8px 18px; border-radius: 3px;
+    font-family: var(--mono); font-size: 12px; color: var(--txt);
+    letter-spacing: .04em; transition: all .2s; cursor: default;
+  }
+  .skill-pill:hover { border-color: var(--acc); color: var(--acc); }
+  .skill-pill.core { border-color: rgba(67,232,160,0.35); color: var(--acc3); }
+
+  /* ── EXPERIENCE ── */
+  .exp-card {
+    background: var(--s1); border: 1px solid var(--bdr);
+    border-radius: 6px; padding: 30px 32px;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--acc);
+  }
+  .exp-role { font-family: var(--mono); font-size: 14px; color: var(--txt); margin-bottom: 4px; }
+  .exp-company { font-size: 13px; color: var(--acc); margin-bottom: 20px; }
+  .exp-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .exp-items li {
+    font-size: 13px; color: var(--muted);
+    padding-left: 18px; position: relative; line-height: 1.6;
+  }
+  .exp-items li::before { content: '→'; position: absolute; left: 0; color: var(--acc); font-family: var(--mono); }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .about-text { color: var(--muted); font-size: 14px; line-height: 1.85; }
+  .about-text strong { color: var(--txt); font-weight: 500; }
+  .about-highlights { display: flex; flex-direction: column; gap: 12px; }
+  .highlight {
+    background: var(--s2); border: 1px solid var(--bdr);
+    border-radius: 4px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+    transition: border-color .2s;
+  }
+  .highlight:hover { border-color: var(--bdr2); }
+  .hl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--acc3); flex-shrink: 0; }
+  .hl-text { font-size: 13px; color: var(--muted); }
+  .hl-text strong { color: var(--txt); font-weight: 500; }
+
+  /* ── CTA ── */
+  .cta {
+    padding: 80px 40px;
+    text-align: center;
+    background: var(--s1);
+    border-bottom: 1px solid var(--bdr);
+  }
+  .cta-title { font-family: var(--mono); font-size: clamp(20px, 3vw, 28px); font-weight: 700; margin-bottom: 14px; }
+  .cta-title span { color: var(--acc); }
+  .cta-sub { color: var(--muted); font-size: 14px; margin-bottom: 32px; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 28px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--bg);
+  }
+  .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .footer-links { display: flex; gap: 22px; }
+  .footer-links a { font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--acc); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 48px 20px 40px; gap: 28px; }
+    .hero-avatar { width: 90px; height: 90px; order: -1; align-self: start; }
+    .avatar-initials { font-size: 32px; }
+    .avatar-label { font-size: 9px; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 1 1 50%; border-bottom: 1px solid var(--bdr); min-width: 0; }
+    .section { padding: 44px 20px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .cta { padding: 56px 20px; }
+    footer { flex-direction: column; gap: 14px; padding: 24px 20px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">raquel<span>.dev</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">services</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#about">about</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <div class="nav-badge">available for work</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-tag">web developer · freelancer</div>
+    <h1>
+      Hi, I'm <span class="name">Raquel</span>
+      <span class="role">Frontend &amp; Web Development</span>
+    </h1>
+    <p class="hero-desc">
+      DAW student building <strong>clean, responsive and functional websites</strong>.
+      I work with HTML, CSS and JavaScript to create modern pages that work well on all devices —
+      with <strong>affordable prices</strong> and clear communication.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://www.fiverr.com" target="_blank" rel="noopener">Hire me on Fiverr ↗</a>
+      <a class="btn-secondary" href="#services">See my services</a>
+    </div>
+  </div>
+  <div class="hero-avatar">
+    <div class="avatar-initials">R</div>
+    <div class="avatar-label">RAQUEL · DAW</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">satisfaction goal</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4</div>
+    <div class="stat-label">core services</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">8+</div>
+    <div class="stat-label">tech skills</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">ES / EN</div>
+    <div class="stat-label">bilingual</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="section-tag">// what I offer</div>
+    <div class="section-title">Services</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-icon">◈</div>
+        <div class="svc-title">Landing Pages</div>
+        <div class="svc-desc">Modern, conversion-focused landing pages built with clean HTML &amp; CSS. Fast, mobile-ready and pixel-perfect.</div>
+        <div class="svc-price">→ Starting from $15</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">◇</div>
+        <div class="svc-title">Website Layout</div>
+        <div class="svc-desc">Custom HTML/CSS layouts that adapt to any screen size. Clean code structure and well-organised files included.</div>
+        <div class="svc-price">→ Starting from $20</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">◉</div>
+        <div class="svc-title">Basic Web Projects</div>
+        <div class="svc-desc">Small and medium web projects using HTML, CSS and JavaScript. Ideal for portfolios, forms or simple apps.</div>
+        <div class="svc-price">→ Starting from $25</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon">◎</div>
+        <div class="svc-title">Code Fixes &amp; Improvements</div>
+        <div class="svc-desc">Got broken or messy code? I'll clean it up, fix bugs and improve performance so your site works as expected.</div>
+        <div class="svc-price">→ Starting from $10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="section-inner">
+    <div class="section-tag">// tech stack</div>
+    <div class="section-title">Skills &amp; Expertise</div>
+    <div class="skills-grid">
+      <div class="skill-pill core">HTML</div>
+      <div class="skill-pill core">CSS</div>
+      <div class="skill-pill core">JavaScript</div>
+      <div class="skill-pill">Responsive Design</div>
+      <div class="skill-pill">Web Development</div>
+      <div class="skill-pill">Frontend Development</div>
+      <div class="skill-pill">Website Design</div>
+      <div class="skill-pill">Landing Pages</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section" id="experience">
+  <div class="section-inner">
+    <div class="section-tag">// work experience</div>
+    <div class="section-title">Experience</div>
+    <div class="exp-card">
+      <div class="exp-role">Web Development Intern</div>
+      <div class="exp-company">Universitat Politècnica de Catalunya — STIC (IT Services), Vilanova</div>
+      <ul class="exp-items">
+        <li>Worked on web development fundamentals using HTML, CSS and basic JavaScript in a real IT environment.</li>
+        <li>Assisted in technical tasks, system support and web-related activities at the university's IT department.</li>
+        <li>Developed problem-solving skills and learned to collaborate in a professional setting.</li>
+        <li>Gained hands-on experience translating academic knowledge into practical solutions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-tag">// about me</div>
+    <div class="section-title">About</div>
+    <div class="about-grid">
+      <div class="about-text">
+        I'm <strong>Raquel</strong>, a Web Application Development (DAW) student passionate about building things for the web.
+        I work with <strong>HTML, CSS and JavaScript</strong> to create simple, modern pages that look great on every device.
+        <br><br>
+        As a <strong>growing freelancer</strong>, I offer affordable rates without compromising on quality.
+        I believe in clear communication, honest timelines and code that actually works.
+        <br><br>
+        I'm currently looking for my first Fiverr clients to build my portfolio and reputation.
+        If you need a reliable developer who cares about your project — let's talk!
+      </div>
+      <div class="about-highlights">
+        <div class="highlight">
+          <div class="hl-dot"></div>
+          <div class="hl-text"><strong>DAW student</strong> — hands-on web dev training</div>
+        </div>
+        <div class="highlight">
+          <div class="hl-dot"></div>
+          <div class="hl-text"><strong>UPC intern</strong> — real-world IT experience at STIC</div>
+        </div>
+        <div class="highlight">
+          <div class="hl-dot"></div>
+          <div class="hl-text"><strong>Mobile-first</strong> — all sites work on any device</div>
+        </div>
+        <div class="highlight">
+          <div class="hl-dot"></div>
+          <div class="hl-text"><strong>Affordable prices</strong> — great value for quality work</div>
+        </div>
+        <div class="highlight">
+          <div class="hl-dot"></div>
+          <div class="hl-text"><strong>ES / EN</strong> — bilingual communication</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-title">Ready to build <span>something great</span>?</div>
+  <p class="cta-sub">Let's work together. Send me a message on Fiverr and let's talk about your project.</p>
+  <a class="btn-primary" href="https://www.fiverr.com" target="_blank" rel="noopener">Contact me on Fiverr ↗</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Raquel · Web Developer · Vilanova i la Geltrú</div>
+  <div class="footer-links">
+    <a href="https://www.fiverr.com" target="_blank" rel="noopener">Fiverr</a>
+    <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
